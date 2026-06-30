@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* إلغاء الماوس الافتراضي لتفعيل الماوس السحري */
+        body, a, button {
+            cursor: none !important;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #ffeef4 0%, #ffd6e8 50%, #fff0f5 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 15px;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-radial-gradient(circle, rgba(255, 255, 255, 0.2) 0px, rgba(255, 255, 255, 0.2) 3px, transparent 3px, transparent 100px);
+            animation: bgMove 30s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes bgMove {
+            from { transform: translate(0, 0); }
+            to { transform: translate(-150px, -150px); }
+        }
+
+        /* تصميم الماوس السحري والجزيئات المتساقطة منه */
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: none;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.05s ease;
+        }
+
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 12px;
+            z-index: 9998;
+            animation: sparkleFade 0.8s linear forwards;
+        }
+
+        @keyframes sparkleFade {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; filter: blur(0px); }
+            100% { transform: translate(-50%, -50%) translateY(30px) scale(0); opacity: 0; filter: blur(1px); }
+        }
+
+        .bg-text {
+            position: absolute;
+            top: 4%;
+            width: 100%;
+            text-align: center;
+            font-size: 36px;
+            font-weight: 900;
+            color: rgba(255, 61, 122, 0.18);
+            letter-spacing: 3px;
+            animation: textPulse 4s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes textPulse {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.08); opacity: 1; }
+        }
+
+        .container {
+            position: relative;
+            width: 95%;
+            max-width: 720px;
+            padding: 50px 35px;
+            border-radius: 40px;
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 20px 50px rgba(255, 79, 136, 0.15), 
+                        inset 0 0 20px rgba(255, 255, 255, 0.5),
+                        0 0 30px rgba(255, 182, 193, 0.3);
+            text-align: center;
+            animation: cinematicEntrance 1.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            z-index: 5;
+        }
+
+        @keyframes cinematicEntrance {
+            0% { opacity: 0; transform: translateY(60px) scale(0.9) rotate(-1deg); filter: blur(10px); }
+            100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); filter: blur(0); }
+        }
+
+        .top-heart {
+            font-size: 65px;
+            animation: deepHeartBeat 1.8s infinite cubic-bezier(0.25, 0.8, 0.25, 1);
+            filter: drop-shadow(0 5px 15px rgba(255, 61, 122, 0.4));
+        }
+
+        @keyframes deepHeartBeat {
+            0%, 100% { transform: scale(1); }
+            30% { transform: scale(1.22); }
+            60% { transform: scale(1.1); }
+        }
+
+        h1 { color: #ff3d7a; font-size: 38px; margin-top: 15px; font-weight: 900; }
+        
+        .line { width: 100px; height: 5px; background: linear-gradient(90deg, #ff4f88, #ff96b5); border-radius: 50px; margin: 20px auto; }
+
+        #timer {
+            margin: 25px 0;
+            color: #ff3d7a;
+            font-weight: bold;
+            font-size: 20px;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 14px 28px;
+            border-radius: 20px;
+            display: inline-block;
+            border: 1px solid rgba(255, 61, 122, 0.25);
+            line-height: 1.7;
+            box-shadow: 0 8px 20px rgba(255, 61, 122, 0.05);
+        }
+
+        p { color: #444; font-size: 19px; line-height: 2.2; }
+        .highlight { color: #ff3d7a; font-weight: 900; }
+
+        .btn {
+            margin-top: 32px;
+            border: none;
+            padding: 16px 45px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ff3d7a, #ff7aa8);
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(255, 61, 122, 0.35);
+            animation: btnPulse 2s infinite;
+        }
+
+        @keyframes btnPulse {
+            0%, 100% { box-shadow: 0 10px 30px rgba(255, 61, 122, 0.35); }
+            50% { box-shadow: 0 10px 40px rgba(255, 61, 122, 0.6); transform: scale(1.02); }
+        }
+
+        .btn:hover { transform: translateY(-4px) scale(1.06); box-shadow: 0 15px 40px rgba(255, 61, 122, 0.5); }
+
+        /* تعديل الرسالة لتتوافق مع أنيميشن الكتابة */
+        .hidden-message {
+            margin-top: 35px;
+            display: none;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 30px;
+            color: #ff2f73;
+            line-height: 2.2;
+            font-size: 19px;
+            box-shadow: 0 15px 35px rgba(255, 79, 136, 0.08);
+            text-align: right;
+        }
+
+        /* كود الـ Cursor الوامض أثناء الكتابة */
+        .typewriter-cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: #ff2f73;
+            margin-right: 3px;
+            animation: blink 0.7s infinite;
+        }
+        @keyframes blink { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+        .album-section { margin-top: 45px; display: none; animation: cinematicEntrance 1.5s ease forwards; }
+        .album-title { color: #ff3d7a; margin-bottom: 30px; font-size: 30px; font-weight: 900; }
+        .album-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 22px; }
+
+        .album-card {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 12px;
+            border-radius: 28px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            box-shadow: 0 10px 25px rgba(255, 105, 150, 0.08);
+            overflow: hidden;
+        }
+
+        .album-card:hover { 
+            transform: translateY(-12px) scale(1.03) rotate(1.5deg); 
+            border: 1px solid #ff7ca8; 
+            box-shadow: 0 20px 40px rgba(255, 61, 122, 0.18);
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .album-card img { width: 100%; height: 230px; object-fit: cover; border-radius: 20px; margin-bottom: 12px; transition: transform 0.5s ease; }
+        .album-card:hover img { transform: scale(1.04); }
+        .album-card span { font-weight: 700; color: #555; font-size: 15px; display: block; transition: color 0.3s; }
+        .album-card:hover span { color: #ff3d7a; }
+
+        .flower { position: absolute; top: -10%; z-index: 10; pointer-events: none; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(115vh) rotate(360deg); } }
+
+        .heart { position: absolute; bottom: -20px; color: #ff8fb6; animation: float linear infinite; opacity: 0.6; pointer-events: none; }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.8; }
+            100% { transform: translateY(-125vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* نافذة التهنئة المنبثقة الفخمة */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 240, 245, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .modal-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 30px;
+            border-radius: 35px;
+            text-align: center;
+            max-width: 480px;
+            width: 90%;
+            box-shadow: 0 30px 70px rgba(255, 61, 122, 0.25), inset 0 0 20px rgba(255,255,255,1);
+            transform: translateY(30px) scale(0.85);
+            transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+            border: 2px solid #ff7ca8;
+        }
+
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-overlay.active .modal-card { transform: translateY(0) scale(1); }
+
+        .modal-card h2 { color: #ff3d7a; font-size: 28px; margin-bottom: 15px; font-weight: 900; }
+        .modal-card p { font-size: 19px; color: #444; margin-bottom: 25px; line-height: 2; }
+
+        /* تصميم الـ Lightbox لتكبير الصور */
+        .lightbox {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 1000; opacity: 0; visibility: hidden;
+            transition: all 0.4s ease;
+        }
+        .lightbox.active { opacity: 1; visibility: visible; }
+        .lightbox img { max-width: 90%; max-height: 80vh; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); transform: scale(0.9); transition: transform 0.4s ease; }
+        .lightbox.active img { transform: scale(1); }
+    </style>
+</head>
+<body>
+
+    <!-- مؤشر الماوس المخصص (قلب) -->
+    <div class="custom-cursor" id="customCursor">❤️</div>
+
+    <!-- صوت الخلفية المخفي (موسيقى هادئة) -->
+    <audio id="bgMusic" src="music.mp3" loop></audio>
+
+    <!-- نافذة شهرين مع بعض التلقائية -->
+    <div class="modal-overlay" id="anniversaryModal">
+        <div class="modal-card">
+            <div style="font-size: 55px; animation: deepHeartBeat 1.5s infinite; filter: drop-shadow(0 5px 10px rgba(255,61,122,0.2));">🎉💝</div>
+            <h2>أجمل شهرين في حياتي! ✨</h2>
+            <div class="line"></div>
+            <p>
+                النهاردة كملنا <b>شهرين</b> مع بعض يا أروتي.. 💕<br>
+                ستين يومًا والكون بوجودك أحلى، <br>
+                والضحكة طالعة من قلبي بجد. <br>
+                كل ثانية وإنتي نصي الحلو، ونوري، وعروستي الجميلة. 🌸
+            </p>
+            <button class="btn" onclick="closeModal()" style="margin-top: 0; padding: 12px 35px;">يا روحي يديمك ليا 💕</button>
+        </div>
+    </div>
+
+    <!-- نافذة تكبير الصور (Lightbox) -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <img id="lightboxImg" src="" alt="Zoomed Photo">
+    </div>
+
+    <div class="bg-text">أحسن أروى في الكون كله 💖</div>
+
+    <div class="container">
+        <div class="top-heart">💖</div>
+        <h1>Beautiful Monthly Memory</h1>
+        <div class="line"></div>
+        
+        <div id="timer">جاري حساب أجمل اللحظات... ❤️</div>
+
+        <p>
+            يمكن دي مجرد صفحة بسيطة ✨<br>
+            بس معمولة مخصوص علشانك 💕<br><br>
+            وجودك بقى حاجة جميلة في أيامي...<br>
+            وحبيت أعملك ذكرى صغيرة<br>
+            <span class="highlight">لقراءة فاتحتنا ❤️</span><br><br>
+            من مهندس بيحاول يحول المشاعر لكود 👨‍💻🌷
+        </p>
+
+        <button class="btn" id="mainBtn" onclick="showContent()">اضغطي هنا يا أجمل عروسة ✨</button>
+
+        <!-- صندوق الرسالة المفرغ المجهز للآلة الكاتبة -->
+        <div class="hidden-message" id="message">
+            <span id="typewriterText"></span><span class="typewriter-cursor">|</span>
+        </div>
+
+        <div class="album-section" id="album">
+            <h2 class="album-title">📸 ذكرياتنا الجميلة</h2>
+            <div class="album-grid">
+                <!-- ضفنا onclick لتكبير الصور عند الضغط عليها -->
+                <div class="album-card" onclick="openLightbox('photo1.jpg')"><img src="photo1.jpg"><span>أول ذكرى ❤️</span></div>
+                <div class="album-card" onclick="openLightbox('photo2.jpg')"><img src="photo2.jpg"><span>أجمل صورة ✨</span></div>
+                <div class="album-card" onclick="openLightbox('photo3.jpg')"><img src="photo3.jpg"><span>ضحكتك المفضلة 💖</span></div>
+                <div class="album-card" onclick="openLightbox('photo4.jpg')"><img src="photo4.jpg"><span>أحلى أيام 🌷</span></div>
+                <div class="album-card" onclick="openLightbox('photo5.jpg')"><img src="photo5.jpg"><span>اجمل عيون في الكون انا شوفتها 🌟</span></div>
+                <div class="album-card" onclick="openLightbox('photo6.jpg')"><img src="photo6.jpg"><span>صورتي جنب القمر 🌟</span></div>
+                <div class="album-card" onclick="openLightbox('photo7.jpg')"><img src="photo7.jpg"><span>احسن نظرة انا عشتها 🌟</span></div>
+                <div class="album-card" onclick="openLightbox('photo8.jpg')"><img src="photo8.jpg"><span>تفاصيلك الجميلة 🌸</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. حركة الماوس السحرية والنجوم الخلفية المتساقطة
+        const cursor = document.getElementById('customCursor');
+        const sparkles = ['✨', '⭐', '🌸', '💖'];
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+
+            // توليد نجمة مضيئة عشوائية مع كل حركة ماوس
+            if(Math.random() > 0.85) { 
+                let sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.innerHTML = sparkles[Math.floor(Math.random() * sparkles.length)];
+                sparkle.style.left = e.clientX + 'px';
+                sparkle.style.top = e.clientY + 'px';
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 800);
+            }
+        });
+
+        // 2. عداد الوقت المستمر بدقة فائقة
+        const startDate = new Date("2026-04-10T00:00:00"); 
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+            if (diff < 0) { document.getElementById("timer").innerHTML = "في انتظار أجمل بداية... ❤️"; return; }
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+            document.getElementById("timer").innerHTML = `بقالنا مع بعض:<br>${days} يوم، ${hours} ساعة، ${minutes} دقيقة، ${seconds} ثانية ❤️`;
+        }
+        setInterval(updateTimer, 1000); updateTimer();
+
+        // 3. نصوص الرسالة المخصصة لتأثير الآلة الكاتبة
+        const rawMessage = `✨ أحسن وأحن أروى في الكون كله ✨\n\nشكراً إنك جزء جميل وعظيم من أيامي 💖\n\nوالله يا أروتي حتى لو الفترة اللي بينا تبان صغيرة... بس بجد هي من أحلى وأفضل الفترات اللي عدت عليا في حياتي كلها. \nكل يوم معاكي بيكتشف قلبي فيكي تفاصيل أرق وأجمل من اليوم اللي قبله، وعرفت معاكي يعني إيه الروح تلاقي الروح اللي بتشبهها وتكملها. 🌹\n\nأنا محظوظ وفرحان جدًا إن ربنا رزقني بأحسن وأجمل وأذكى واحدة في الدنيا كلها، وإنك بقيتي عروستي ومستقبلي وكل اللي جاي. 🌷\n\nربنا يديمك ليا نعمة وسند، ويملأ أيامنا الجاية كلها فرحة وسعادة، وما يحرمنيش من ضحكتك اللي بتنور دنيتي أبدًا 🤍\n\nبحبك جداً.. تحياتي، \nخطيبك المهندس محمد 👨‍💻💖`;
+
+        let textIndex = 0;
+        function typeWriter() {
+            if (textIndex < rawMessage.length) {
+                let char = rawMessage.charAt(textIndex);
+                // تعويض السطر الجديد بـ <br> ليعمل في الـ HTML بشكل سليم
+                if (char === '\n') {
+                    document.getElementById("typewriterText").innerHTML += '<br>';
+                } else {
+                    document.getElementById("typewriterText").innerHTML += char;
+                }
+                textIndex++;
+                setTimeout(typeWriter, 45); // سرعة الكتابة بالملي ثانية
+            } else {
+                // إخفاء الـ cursor لما ينتهي من الكتابة
+                document.querySelector(".typewriter-cursor").style.display = "none";
+            }
+        }
+
+        // 4. تفعيل عرض المحتوى، الموسيقى، ونافذة الذكرى
+        function showContent() {
+            // تشغيل الموسيقى
+            const music = document.getElementById("bgMusic");
+            music.play().catch(e => console.log("المتصفح حظر التشغيل التلقائي حتى يتفاعل المستخدم بالكامل."));
+
+            document.getElementById("anniversaryModal").classList.add("active");
+            document.getElementById("message").style.display = "block";
+            document.getElementById("album").style.display = "block";
+            createFlowers();
+        }
+
+        function closeModal() {
+            document.getElementById("anniversaryModal").classList.remove("active");
+            setTimeout(() => {
+                document.getElementById("message").scrollIntoView({ behavior: "smooth" });
+                // بدء تشغيل تأثير الآلة الكاتبة بعد قفل المودال مباشرة
+                if(textIndex === 0) typeWriter();
+            }, 350);
+        }
+
+        // تأثير تساقط الورود الفخم
+        function createFlowers() {
+            const flowers = ['🌸', '🌹', '✨', '💖', '🎈'];
+            for(let i=0; i<50; i++) {
+                setTimeout(() => {
+                    let flower = document.createElement('div');
+                    flower.className = 'flower';
+                    flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+                    flower.style.left = Math.random() * 100 + 'vw';
+                    flower.style.animationDuration = (Math.random() * 3 + 2.5) + 's';
+                    flower.style.fontSize = Math.random() * 22 + 16 + 'px';
+                    document.body.appendChild(flower);
+                    setTimeout(() => flower.remove(), 5500);
+                }, i * 90);
+            }
+        }
+
+        // 5. وظائف الـ Lightbox لتكبير وتصغير الصور بالفولدر
+        function openLightbox(imgSrc) {
+            document.getElementById("lightboxImg").src = imgSrc;
+            document.getElementById("lightbox").classList.add("active");
+        }
+        function closeLightbox() {
+            document.getElementById("lightbox").classList.remove("active");
+        }
+
+        // توليد قلوب عائمة هادئة في الخلفية بشكل دوري
+        function createFloatingHearts() {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = Math.random() > 0.5 ? "❤" : "✨";
+            heart.style.left = Math.random()*100 + "vw";
+            heart.style.fontSize = (14 + Math.random()*22) + "px";
+            heart.style.animationDuration = (7 + Math.random()*7) + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 13000);
+        }
+        setInterval(createFloatingHearts, 600);
+    </script>
+</body>
+</html>
